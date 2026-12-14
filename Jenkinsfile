@@ -1,0 +1,37 @@
+
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo 'Checking Java application'
+                bat 'javac App.java'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Executing automated test'
+                bat 'java App'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'CI pipeline failed!'
+        }
+    }
+}
